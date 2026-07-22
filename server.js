@@ -1,11 +1,11 @@
 const express = require('express');
-const stripe = require('stripe')('sk_test_YOUR_STRIPE_SECRET_KEY');
+require('dotenv').config();
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const unzipper = require('unzipper');
 const cors = require('cors');
-require('dotenv').config();
 
 const app = express();
 
@@ -43,7 +43,7 @@ app.use(cors());
 
 // Ruta para obtener el resumen de la sesión de Stripe (para el frontend)
 app.get('/api/stripe-config', (req, res) => {
-  res.json({ publicKey: process.env.STRIPE_PUBLIC_KEY });
+  res.json({ publicKey: process.env.STRIPE_PUBLIC_KEY || 'pk_test_placeholder' });
 });
 
 // Ruta para crear sesión de pago
