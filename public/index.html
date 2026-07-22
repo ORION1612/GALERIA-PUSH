@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALERÍA - Paquetes de Imágenes Premium</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- PORTADA / HERO SECTION -->
+    <div id="home-section" class="hero">
+        <div class="hero-content">
+            <h1>🎨 GALERÍA PREMIUM</h1>
+            <p>Descarga paquetes exclusivos de imágenes de alta calidad</p>
+            <button class="btn-primary" onclick="scrollToGallery()">VER GALERÍAS</button>
+            <button class="btn-secondary" onclick="scrollToUpload()">SUBIR PAQUETE</button>
+        </div>
+        <div class="hero-overlay"></div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📸 GALERÍA</div>
+            <ul class="nav-links">
+                <li><a href="#home-section" onclick="event.preventDefault(); scrollToHome()">Inicio</a></li>
+                <li><a href="#gallery-section" onclick="event.preventDefault(); scrollToGallery()">Galerías</a></li>
+                <li><a href="#upload-section" onclick="event.preventDefault(); scrollToUpload()">Subir</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN DE GALERÍAS -->
+    <section id="gallery-section" class="gallery-section">
+        <div class="container">
+            <h2>Galerías Disponibles</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterGalleries('all')">Todas</button>
+                <button class="filter-btn" onclick="filterGalleries('new')">Nuevas</button>
+                <button class="filter-btn" onclick="filterGalleries('trending')">Popular</button>
+            </div>
+            <div id="galleries-container" class="galleries-grid">
+                <div class="loading">Cargando galerías...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE GALERÍA -->
+    <div id="gallery-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGalleryModal()">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-gallery-title"></h2>
+                <p id="modal-gallery-info"></p>
+            </div>
+            <div class="modal-gallery">
+                <button class="nav-button prev" onclick="prevImage()">❮</button>
+                <img id="modal-image" class="modal-image" src="" alt="">
+                <button class="nav-button next" onclick="nextImage()">❯</button>
+            </div>
+            <div class="modal-footer">
+                <div class="image-counter">
+                    <span id="current-image">1</span> / <span id="total-images">1</span>
+                </div>
+                <button class="btn-primary" onclick="downloadGallery()">Descargar Todo</button>
+                <button class="btn-primary stripe-btn" onclick="payForGallery()">💳 Comprar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE SUBIDA -->
+    <section id="upload-section" class="upload-section">
+        <div class="container">
+            <h2>Subir Paquete de Imágenes</h2>
+            <div class="upload-box">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📦</div>
+                    <p>Arrastra tu archivo ZIP aquí o haz clic para seleccionar</p>
+                    <input type="file" id="zip-input" accept=".zip" hidden>
+                </div>
+                <div id="upload-progress" class="upload-progress" style="display:none;">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text">Subiendo...</p>
+                </div>
+                <div id="upload-result" class="upload-result" style="display:none;">
+                    <h3>✅ Paquete Subido</h3>
+                    <p id="upload-message"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 GALERÍA Premium. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#" target="_blank">Twitter</a>
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">Discord</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STRIPE ELEMENTS -->
+    <div id="stripe-container" style="display:none;">
+        <div id="card-element"></div>
+        <div id="card-errors" role="alert"></div>
+        <button id="submit-stripe" class="btn-primary">Pagar Ahora</button>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
